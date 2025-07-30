@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rebar Quantity Calculator</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+        .panel { background: white; border: 1px solid #ccc; padding: 10px 20px; margin: 10px; float: left; width: 270px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .panel h3 { margin-top: 0; font-size: 16px; }
+        .output { color: #009900; font-weight: bold; font-size: 20px; margin-top: 5px; }
+        input, select { width: 80px; padding: 3px; margin: 4px; }
+        
+    }
+
+    .app-header {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .app-header h1 {
+        margin: 0;
+        font-size: 28px;
+        color: blue;
+        font-weight: bold;
+    }
+
+    .app-header h2 {
+        margin: 0;
+        font-size: 20px;
+        color: black;
+        text-decoration: underline; /* ? This underlines the name */
+    }
+
+    .app-header h3 {
+        margin: 0;
+        font-size: 16px;
+        color: black;
+        font-weight: normal;
+    }
+    
+    
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1>REBAR QUANTITY CALCULATOR</h1>
+    <h2>Engr. Ruel H. Cepeda</h2>
+    <h3>RHC Engineering</h3>
+</div>
+
+
+<div class="panel">
+    <h3>Longitudinal Reinforcement</h3>
+    A_req = <input type="number" id="Area_" value="5000"> mm²<br>
+    Dia = <select id="Diameter_"> 
+        <option value="6">6</option>  
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="16">16</option>
+        <option value="20">20</option>
+        <option value="25" selected>25</option>
+        <option value="28">28</option>
+        <option value="32">32</option>
+    </select> mm<br>
+    <div class="output" id="Result_">Result</div>
+</div>
+
+<div class="panel">
+    <h3>Shear Reinforcement</h3>
+    A_req = <input type="number" id="Area_s" value="1047.05"> mm²<br>
+    Dia = <select id="Diameter_s">
+        <option value="6" selected>6</option>  
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="16">16</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="28">28</option>
+        <option value="32">32</option>
+    </select> mm<br>
+    Legs = <input type="number" id="Leg_" value="3"><br>
+    <div class="output" id="Result1">Result</div>
+</div>
+
+<div class="panel">
+    <h3>Unit Weight</h3>
+    Dia = <select id="Diameter3">
+        <option value="6">6</option>  
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="16" selected>16</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="28">28</option>
+        <option value="32">32</option>
+    </select> mm<br>
+    <div class="output" id="Result3">Result</div>
+</div>
+
+<div class="panel">
+    <h3>Rebar Cross-Sectional Area</h3>
+    Dia = <select id="cbDiaRebarArea">
+        <option value="6" selected>6</option>  
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="16">16</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="28">28</option>
+        <option value="32">32</option>
+    </select> mm<br>
+    Qty = <input type="number" id="tbQtyRebarArea" value="2"><br>
+    <div class="output" id="lblRebarArea">Result</div>
+</div>
+
+<div class="panel">
+    <h3>Wall Rebar Spacing</h3>
+    A_req = <input type="number" id="txtRebarS" value="0.50"> mm²/mm<br>
+    Dia = <select id="cmbDiameterSpacing">
+        <option value="6" selected>6</option>  
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="16">16</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="28">28</option>
+        <option value="32">32</option>
+    </select> mm<br>
+    <div class="output" id="lblSpacingWall">Result</div>
+</div>
+
+<div class="panel">
+    <h3>Wall Vert/Horizontal Rebar</h3>
+    A_req = <input type="number" id="tbArea5" value="1750"> mm²<br>
+    L = <input type="number" id="tbLength" value="2.5"> m<br>
+    <div class="output" id="lblResultArea">Result</div>
+</div>
+
+<div style="clear: both;"></div>
+
+<script>
+    function calcLongitudinal() {
+        let A = parseFloat(document.getElementById("Area_").value);
+        let d = parseFloat(document.getElementById("Diameter_").value);
+        let n = Math.ceil(A / (0.25 * Math.PI * d * d));
+        document.getElementById("Result_").innerText = `${n}T${d}`;
+    }
+
+    function calcShear() {
+        let A = parseFloat(document.getElementById("Area_s").value);
+        let d = parseFloat(document.getElementById("Diameter_s").value);
+        let l = parseFloat(document.getElementById("Leg_").value);
+        let spacing = Math.floor((0.25 * Math.PI * d * d * l * 1000 / A) / 10) * 10;
+        document.getElementById("Result1").innerText = `${l}L-T${d}/${spacing}`;
+    }
+
+    function calcWeight() {
+        let d = parseFloat(document.getElementById("Diameter3").value);
+        let wt = (d * d / 162).toFixed(3);
+        document.getElementById("Result3").innerText = `${wt} kg/m`;
+    }
+
+    function calcRebarArea() {
+        let d = parseFloat(document.getElementById("cbDiaRebarArea").value);
+        let q = parseFloat(document.getElementById("tbQtyRebarArea").value);
+        let A = (0.25 * Math.PI * d * d * q).toFixed(2);
+        document.getElementById("lblRebarArea").innerText = `${A} mm²`;
+    }
+
+    function calcAreaPerLength() {
+        let A = parseFloat(document.getElementById("tbArea5").value);
+        let L = parseFloat(document.getElementById("tbLength").value);
+        let result = (A / L).toFixed(2);
+        document.getElementById("lblResultArea").innerText = `${result} mm²/m`;
+    }
+
+    function calcSpacing() {
+        let d = parseFloat(document.getElementById("cmbDiameterSpacing").value);
+        let A = parseFloat(document.getElementById("txtRebarS").value);
+        let spacing = Math.floor((0.25 * Math.PI * d * d) / A);
+        document.getElementById("lblSpacingWall").innerText = `${spacing} mm`;
+    }
+
+    document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => {
+        calcLongitudinal();
+        calcShear();
+        calcWeight();
+        calcRebarArea();
+        calcAreaPerLength();
+        calcSpacing();
+    }));
+
+    // Trigger on load
+    calcLongitudinal();
+    calcShear();
+    calcWeight();
+    calcRebarArea();
+    calcAreaPerLength();
+    calcSpacing();
+</script>
+    
+<script>
+    // Disable right-click
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Disable keyboard shortcuts like Ctrl+S, Ctrl+U, F12, Ctrl+Shift+I
+    document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey && (e.key === 's' || e.key === 'u')) || 
+            (e.key === 'F12') || 
+            (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i')) {
+            e.preventDefault();
+            alert("Action blocked!");
+        }
+    });
+
+    // Optionally disable text selection (useful if you want to protect visible content)
+    document.body.style.userSelect = "none";
+</script>
+
+</body>
+</html>
